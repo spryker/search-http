@@ -146,7 +146,6 @@ class SearchQueryBuilderTest extends Unit
         // Use reflection to access the protected method
         $reflection = new ReflectionClass($this->searchQueryBuilder);
         $method = $reflection->getMethod('addSourceIdentifier');
-        $method->setAccessible(true);
 
         // Act
         $result = $method->invoke($this->searchQueryBuilder, $initialQuery, $searchContextTransfer);
@@ -175,7 +174,6 @@ class SearchQueryBuilderTest extends Unit
         // Use reflection to access the protected method
         $reflection = new ReflectionClass($this->searchQueryBuilder);
         $method = $reflection->getMethod('addSourceIdentifier');
-        $method->setAccessible(true);
 
         // Act
         $result = $method->invoke($this->searchQueryBuilder, $initialQuery, $searchContextTransfer);
@@ -204,7 +202,6 @@ class SearchQueryBuilderTest extends Unit
         // Use reflection to access the protected method
         $reflection = new ReflectionClass($this->searchQueryBuilder);
         $method = $reflection->getMethod('addSourceIdentifier');
-        $method->setAccessible(true);
 
         // Act
         $result = $method->invoke($this->searchQueryBuilder, $initialQuery, $searchContextTransfer);

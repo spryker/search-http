@@ -24,7 +24,6 @@ class SearchHttpHelper extends Module
         $reflection = new ReflectionClass(SearchConfigBuilder::class);
 
         $isBuiltProperty = $reflection->getProperty('isSearchConfigBuilt');
-        $isBuiltProperty->setAccessible(true);
         $isBuiltProperty->setValue(null, false);
     }
 }
