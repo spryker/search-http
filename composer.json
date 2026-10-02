@@ -41,7 +41,9 @@
     },
     "autoload": {
         "psr-4": {
-            "Spryker\\": "src/Spryker/"
+            "Spryker\\": "src/Spryker/",
+            "SprykerTest\\Client\\SearchHttp\\Helper\\": "tests/SprykerTest/Client/SearchHttp/_support/Helper/",
+            "SprykerTest\\Zed\\SearchHttp\\Helper\\": "tests/SprykerTest/Zed/SearchHttp/_support/Helper/"
         }
     },
     "autoload-dev": {
