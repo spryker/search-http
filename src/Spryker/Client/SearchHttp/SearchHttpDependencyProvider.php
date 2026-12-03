@@ -180,6 +180,8 @@ class SearchHttpDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\SearchConfigBuilderPluginInterface>
      */
     protected function getSearchConfigBuilderPlugins(): array
@@ -188,6 +190,8 @@ class SearchHttpDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\SearchExtension\Dependency\Plugin\SearchConfigExpanderPluginInterface>
      */
     protected function getSearchConfigExpanderPlugins(): array
@@ -258,6 +262,8 @@ class SearchHttpDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Catalog\Dependency\Plugin\FacetConfigTransferBuilderPluginInterface>
      */
     protected function getFacetConfigTransferBuilders(): array
@@ -266,6 +272,8 @@ class SearchHttpDependencyProvider extends AbstractDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return array<\Spryker\Client\Catalog\Dependency\Plugin\SortConfigTransferBuilderPluginInterface>
      */
     protected function getSortConfigTransferBuilders(): array
