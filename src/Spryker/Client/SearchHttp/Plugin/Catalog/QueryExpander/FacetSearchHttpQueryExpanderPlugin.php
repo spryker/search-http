@@ -14,6 +14,7 @@ use Generated\Shared\Transfer\SearchQueryValueFacetFilterTransfer;
 use Spryker\Client\Kernel\AbstractPlugin;
 use Spryker\Client\SearchExtension\Dependency\Plugin\QueryExpanderPluginInterface;
 use Spryker\Client\SearchExtension\Dependency\Plugin\QueryInterface;
+use Spryker\Shared\Kernel\Transfer\AbstractTransfer;
 use Spryker\Shared\SearchHttp\SearchHttpConfig as SharedSearchHttpConfig;
 
 /**
@@ -82,7 +83,7 @@ class FacetSearchHttpQueryExpanderPlugin extends AbstractPlugin implements Query
         $activeFacetConfigTransfers = array_filter($activeFacetConfigTransfers, [$this, 'isAllowedActiveFacetConfig']);
 
         foreach ($requestParameters as $requestParameterName => $requestParameterValue) {
-            if ($this->isFacetParameter($requestParameterName)) {
+            if ($this->isFacetParameter($requestParameterName) && !$requestParameterValue instanceof AbstractTransfer) {
                 $facetConfigTransfer = $this->getFacetConfigTransfer($requestParameterName, $requestParameterValue, $activeFacetConfigTransfers);
 
                 $this->addFacetFilterToQuery($searchQuery, $facetConfigTransfer, $requestParameterValue);

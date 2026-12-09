@@ -8,6 +8,7 @@
 namespace SprykerTest\Client\SearchHttp\Plugin\Catalog\QueryExpander;
 
 use Codeception\Test\Unit;
+use Generated\Shared\Transfer\CustomerTransfer;
 use Spryker\Client\SearchHttp\Plugin\Catalog\QueryExpander\FacetSearchHttpQueryExpanderPlugin;
 
 /**
@@ -122,5 +123,24 @@ class FacetSearchHttpQueryExpanderPluginTest extends Unit
             ],
             $expandedSearchHttpQueryPlugin->getSearchQuery()->getSearchQueryFacetFilters()[4]->getValues(),
         );
+    }
+
+    public function testSearchHttpQueryIgnoresRequestParametersThatAreTransfers(): void
+    {
+        // Arrange
+        $this->tester->mockSearchConfig();
+        $this->tester->mockLocaleClientDependency();
+        $this->tester->mockStoreClientDependency();
+        $this->tester->mockCategoryStorageClientDependency();
+        $this->tester->mockMoneyClientDependency();
+        $searchHttpQueryPlugin = $this->tester->getSearchHttpQueryPlugin();
+        $facetSearchHttpQueryExpanderPlugin = new FacetSearchHttpQueryExpanderPlugin();
+        $facetSearchHttpQueryExpanderPlugin->setFactory($this->tester->getFactory());
+
+        // Act
+        $expandedSearchHttpQueryPlugin = $facetSearchHttpQueryExpanderPlugin->expandQuery($searchHttpQueryPlugin, ['category' => 6, 'customer' => new CustomerTransfer()]);
+
+        // Assert
+        $this->assertCount(1, $expandedSearchHttpQueryPlugin->getSearchQuery()->getSearchQueryFacetFilters());
     }
 }
